@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Barthen's Provisions</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --parchment: #f5e6c8;
+    --parchment-dark: #e8d4a8;
+    --parchment-deep: #d4b882;
+    --ink: #2c1810;
+    --ink-light: #5a3a28;
+    --ember: #c0440a;
+    --ember-glow: #e8641a;
+    --gold: #c9902a;
+    --gold-light: #f0c040;
+    --wood: #6b3d1e;
+    --wood-light: #8b5a2b;
+    --smoke: rgba(44,24,16,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #1a0e07;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(192,68,10,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 0%, rgba(201,144,42,0.1) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    min-height: 100vh;
+    font-family: 'Crimson Text', Georgia, serif;
+    color: var(--ink);
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    display: block;
+    width: 80%;
+    max-width: 600px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--ember), var(--gold), transparent);
+    margin: 0 auto 2rem;
+  }
+  .shop-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(201,144,42,0.5), 0 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+  }
+  .shop-tagline {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--parchment-deep);
+    margin-top: 0.5rem;
+    opacity: 0.85;
+  }
+  .header::after {
+    content: '⚔ ✦ ⚔';
+    display: block;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-top: 1.2rem;
+    letter-spacing: 0.8em;
+    opacity: 0.7;
+  }
+
+  /* SHOPKEEPER BANNER */
+  .keeper-banner {
+    max-width: 860px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1rem;
+  }
+  .keeper-card {
+    background: linear-gradient(135deg, #3d1f0a 0%, #2a1206 100%);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 1.2rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    box-shadow: inset 0 1px 0 rgba(240,192,64,0.2), 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .keeper-avatar {
+    font-size: 2.8rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(201,144,42,0.4));
+  }
+  .keeper-speech {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--parchment);
+    line-height: 1.6;
+  }
+  .keeper-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-top: 0.4rem;
+    font-style: normal;
+    letter-spacing: 0.1em;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    max-width: 1100px;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-right: 0.4rem;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(201,144,42,0.4);
+    color: var(--parchment-deep);
+    font-family: 'Crimson Text', serif;
+    font-size: 0.95rem;
+    padding: 0.35rem 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ember);
+    border-color: var(--ember-glow);
+    color: var(--parchment);
+    box-shadow: 0 0 12px rgba(192,68,10,0.4);
+  }
+
+  /* GRID */
+  .shop-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* ITEM CARD */
+  .item-card {
+    background: var(--parchment);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    border: 1px solid var(--parchment-deep);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    animation: fadeUp 0.4s ease both;
+  }
+  .item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 0 20px rgba(192,68,10,0.15);
+  }
+  .item-card.sold-out {
+    opacity: 0.6;
+    filter: grayscale(0.4);
+  }
+  .item-card.sold-out::after {
+    content: 'SOLD OUT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ember);
+    border: 3px solid var(--ember);
+    padding: 0.3rem 0.8rem;
+    letter-spacing: 0.15em;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .item-header {
+    background: linear-gradient(135deg, var(--wood) 0%, var(--wood-light) 100%);
+    padding: 1rem 1.2rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 2px solid var(--parchment-deep);
+  }
+  .item-icon {
+    font-size: 2rem;
+    line-height: 1;
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+  }
+  .item-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    line-height: 1.2;
+  }
+  .item-rarity {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.8rem;
+    font-style: italic;
+    margin-top: 0.15rem;
+    opacity: 0.8;
+  }
+  .rarity-common    { color: #b0c4a0; }
+  .rarity-uncommon  { color: #7ec88a; }
+  .rarity-rare      { color: #6ab0e0; }
+  .rarity-veryrare  { color: #c080e0; }
+
+  .item-body {
+    padding: 1rem 1.2rem;
+  }
+  .item-description {
+    font-size: 1rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+    font-style: italic;
+    border-left: 2px solid var(--parchment-deep);
+    padding-left: 0.8rem;
+    margin-bottom: 0.9rem;
+  }
+  .item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .tag {
+    background: var(--parchment-dark);
+    border: 1px solid var(--parchment-deep);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-family: 'Cinzel', serif;
+    color: var(--ink-light);
+    padding: 0.15rem 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.2rem;
+    background: var(--parchment-dark);
+    border-top: 1px solid var(--parchment-deep);
+  }
+  .item-price {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .item-price .coin { font-size: 1rem; }
+  .stock-badge {
+    font-size: 0.8rem;
+    font-family: 'Crimson Text', serif;
+    color: var(--ink-light);
+    font-style: italic;
+  }
+  .stock-low { color: var(--ember); font-weight: 600; }
+
+  /* DIVIDER */
+  .section-divider {
+    max-width: 1100px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-divider hr { flex: 1; border: none; border-top: 1px solid rgba(201,144,42,0.3); }
+  .section-divider span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid rgba(201,144,42,0.2);
+    color: rgba(245,230,200,0.3);
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* CART TRAY */
+  .cart-tray {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+  }
+  .cart-btn {
+    background: var(--ember);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    width: 58px; height: 58px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 20px rgba(192,68,10,0.3);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .cart-btn:hover { transform: scale(1.08); }
+  .cart-count {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--gold-light);
+    color: var(--ink);
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 0.7rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+  .cart-panel {
+    position: absolute;
+    bottom: 68px; right: 0;
+    width: 300px;
+    background: #2a1206;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+    display: none;
+    overflow: hidden;
+  }
+  .cart-panel.open { display: block; }
+  .cart-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(201,144,42,0.3);
+    letter-spacing: 0.1em;
+  }
+  .cart-items { max-height: 260px; overflow-y: auto; }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid rgba(201,144,42,0.1);
+    color: var(--parchment);
+    font-size: 0.9rem;
+  }
+  .cart-item-name { color: var(--parchment); }
+  .cart-item-price { color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.85rem; }
+  .cart-remove { background: none; border: none; color: var(--ember); cursor: pointer; font-size: 1rem; padding: 0 0.3rem; }
+  .cart-empty { padding: 1.2rem; color: rgba(245,230,200,0.4); font-style: italic; font-size: 0.9rem; text-align: center; }
+  .cart-total {
+    padding: 0.8rem 1rem;
+    border-top: 1px solid rgba(201,144,42,0.3);
+    display: flex; justify-content: space-between;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+  }
+  .cart-clear {
+    width: 100%;
+    background: var(--ember);
+    border: none;
+    color: var(--parchment);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    padding: 0.6rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .cart-clear:hover { background: var(--ember-glow); }
+
+  .buy-btn {
+    background: var(--wood);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .buy-btn:hover { background: var(--ember); border-color: var(--ember-glow); }
+  .buy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="shop-name">Barthen's Provisions</div>
+  <div class="shop-tagline">"Finest goods for the road ahead — rain or shine, plague or dragon."</div>
+</div>
+
+<div class="keeper-banner">
+  <div class="keeper-card">
+    <div class="keeper-avatar">🧙</div>
+    <div>
+      <div class="keeper-speech">"Welcome to Barthen's Provisions! Need supplies for the road? You've come to the right place. Take a look around — I keep only the best in stock."</div>
+      <div class="keeper-name">— ELMAR BARTHEN, Proprietor</div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">BROWSE:</span>
+  <button class="filter-btn active" data-filter="all">All Goods</button>
+  <button class="filter-btn" data-filter="consumable">Consumables</button>
+  <button class="filter-btn" data-filter="gear">Gear</button>
+  <button class="filter-btn" data-filter="tool">Tools</button>
+  <button class="filter-btn" data-filter="magic">Magical</button>
+  <button class="filter-btn" data-filter="rare">Rare Finds</button>
+</div>
+
+<div class="section-divider">
+  <hr/><span>✦ WARES ✦</span><hr/>
+</div>
+
+<div class="shop-grid" id="shopGrid"></div>
+
+<div class="footer">All sales final. Barthen's Provisions accepts no responsibility for adventurer mortality.</div>
+
+<div class="cart-tray">
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-title">🛒 YOUR ORDER</div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">Your sack is empty, traveller.</div>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none;">
+      <span>Total</span><span id="totalGold">0 gp</span>
+    </div>
+    <button class="cart-clear" id="cartClear" style="display:none;" onclick="clearCart()">CLEAR ORDER</button>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒
+    <div class="cart-count" id="cartCount">0</div>
+  </button>
+</div>
+
+<script>
+const items = [
+  { id:1,  name:"Healing Potion",       icon:"🧪", rarity:"common",   price:50,   stock:6,  tags:["consumable","healing"], desc:"Restores 2d4+2 hit points. Tastes faintly of cherries and regret." },
+  { id:2,  name:"Rope, Hempen (50ft)",  icon:"🪢", rarity:"common",   price:1,    stock:4,  tags:["gear","utility"], desc:"Strong, trustworthy, and cheaper than magic. Every adventurer's best friend." },
+  { id:3,  name:"Torch (bundle of 6)",  icon:"🔦", rarity:"common",   price:1,    stock:10, tags:["gear","light"], desc:"Burns for 1 hour each. Keeps the dark — and most monsters — at bay." },
+  { id:4,  name:"Thieves' Tools",       icon:"🔑", rarity:"uncommon", price:25,   stock:2,  tags:["tool","stealth"], desc:"A fine set for the discerning rogue. Dexterity check to pick a lock, not your pocket." },
+  { id:5,  name:"Antitoxin",            icon:"💚", rarity:"uncommon", price:50,   stock:3,  tags:["consumable","healing"], desc:"Grants advantage on Constitution saves against poison for 1 hour. Brewed with artisanal swamp herbs." },
+  { id:6,  name:"Tinderbox",            icon:"🪔", rarity:"common",   price:1,    stock:5,  tags:["tool","gear"], desc:"Flint, fire steel, and tinder. Starting a fire takes 1 action. Or 10 minutes if it's raining." },
+  { id:7,  name:"Grappling Hook",       icon:"⚓", rarity:"common",   price:2,    stock:3,  tags:["gear","utility"], desc:"Counts as an improvised weapon in a pinch. Mostly for climbing. Mostly." },
+  { id:8,  name:"Alchemist's Fire",     icon:"🔥", rarity:"uncommon", price:50,   stock:2,  tags:["consumable","combat"], desc:"Deals 1d4 fire damage per turn until put out. Sold only to responsible adventurers (and anyone with coin)." },
+  { id:9,  name:"Potion of Greater Healing", icon:"❤️", rarity:"rare", price:150, stock:1,  tags:["consumable","healing","magic"], desc:"Restores 4d4+4 hit points. A deep crimson with a rich, velvety aftertaste." },
+  { id:10, name:"Disguise Kit",         icon:"🎭", rarity:"uncommon", price:25,   stock:1,  tags:["tool","social"], desc:"Wigs, pigments, false moustaches. The whole theatrical experience. Make a Charisma check." },
+  { id:11, name:"Climber's Kit",        icon:"🧗", rarity:"common",   price:25,   stock:2,  tags:["gear","utility"], desc:"Pitons, a harness, and boot tips. Advantage on checks to avoid falling mid-climb." },
+  { id:12, name:"Sending Stone",        icon:"🔮", rarity:"rare",     price:200,  stock:1,  tags:["magic","rare"], desc:"Cast Sending once per day. The matching stone is kept by a trusted... someone. Sold separately." },
+  { id:13, name:"Rations (7 days)",     icon:"🍖", rarity:"common",   price:3,    stock:8,  tags:["consumable","gear"], desc:"Dried meat, hardtack, and dried fruit. Filling. Not inspiring. The road demands no more." },
+  { id:14, name:"Herbalism Kit",        icon:"🌿", rarity:"common",   price:5,    stock:2,  tags:["tool","healing"], desc:"For identifying and harvesting herbs. Required to craft a Potion of Healing on your own." },
+  { id:15, name:"Bag of Holding",       icon:"👜", rarity:"veryrare", price:400,  stock:0,  tags:["magic","gear","rare"], desc:"Holds up to 500 lbs / 64 cubic feet. Exterior dimensions: modest. Portals to the Astral Plane: one." },
+  { id:16, name:"Caltrops (bag of 20)", icon:"⭐", rarity:"common",   price:1,    stock:4,  tags:["gear","combat"], desc:"Scatter 5ft square. Creatures moving through reduce speed to 2ft until wound treated. Excellent rear guard." },
+];
+
+const cart = {};
+let activeFilter = 'all';
+
+const rarityLabel = { common:'Common', uncommon:'Uncommon', rare:'Rare', veryrare:'Very Rare' };
+
+function formatPrice(gp) {
+  if (gp < 1) return Math.round(gp * 10) + ' sp';
+  return gp + ' gp';
+}
+
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  const filtered = activeFilter === 'all' ? items : items.filter(i => i.tags.includes(activeFilter));
+  grid.innerHTML = '';
+  filtered.forEach((item, idx) => {
+    const sold = item.stock === 0;
+    const low  = item.stock > 0 && item.stock <= 2;
+    const card = document.createElement('div');
+    card.className = 'item-card' + (sold ? ' sold-out' : '');
+    card.style.animationDelay = (idx * 0.05) + 's';
+    card.innerHTML = `
+      <div class="item-header">
+        <div class="item-icon">${item.icon}</div>
+        <div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-rarity rarity-${item.rarity.replace(' ','')}">${rarityLabel[item.rarity]}</div>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="item-description">${item.desc}</div>
+        <div class="item-tags">${item.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="item-footer">
+        <div class="item-price"><span class="coin">🪙</span>${formatPrice(item.price)}</div>
+        <div style="display:flex;align-items:center;gap:0.6rem;">
+          <span class="stock-badge ${low?'stock-low':''}">${sold?'Out of stock':low?'Only '+item.stock+' left':item.stock+' in stock'}</span>
+          <button class="buy-btn" onclick="addToCart(${item.id})" ${sold?'disabled':''}>Add</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function addToCart(id) {
+  const item = items.find(i => i.id === id);
+  if (!item || item.stock === 0) return;
+  cart[id] = cart[id] ? cart[id] + 1 : 1;
+  updateCartUI();
+}
+
+function removeFromCart(id) {
+  delete cart[id];
+  updateCartUI();
+}
+
+function clearCart() {
+  Object.keys(cart).forEach(k => delete cart[k]);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const ids = Object.keys(cart);
+  const count = ids.reduce((s,k) => s + cart[k], 0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.style.display = count > 0 ? 'flex' : 'none';
+
+  const cartItemsEl = document.getElementById('cartItems');
+  const emptyEl = document.getElementById('cartEmpty');
+  const totalEl = document.getElementById('cartTotal');
+  const clearEl = document.getElementById('cartClear');
+
+  if (ids.length === 0) {
+    cartItemsEl.innerHTML = '';
+    cartItemsEl.appendChild(emptyEl);
+    emptyEl.style.display = 'block';
+    totalEl.style.display = 'none';
+    clearEl.style.display = 'none';
+    return;
+  }
+
+  emptyEl.style.display = 'none';
+  cartItemsEl.innerHTML = '';
+  let total = 0;
+  ids.forEach(k => {
+    const item = items.find(i => i.id == k);
+    const qty = cart[k];
+    total += item.price * qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <span class="cart-item-name">${item.icon} ${item.name}${qty>1?' ×'+qty:''}</span>
+      <span style="display:flex;align-items:center;gap:0.3rem;">
+        <span class="cart-item-price">${formatPrice(item.price * qty)}</span>
+        <button class="cart-remove" onclick="removeFromCart(${k})">✕</button>
+      </span>`;
+    cartItemsEl.appendChild(row);
+  });
+  document.getElementById('totalGold').textContent = formatPrice(total);
+  totalEl.style.display = 'flex';
+  clearEl.style.display = 'block';
+}
+
+function toggleCart() {
+  const p = document.getElementById('cartPanel');
+  p.classList.toggle('open');
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderShop();
+  });
+});
+
+renderShop();
+updateCartUI();
+</script>
+</body>
+</html>
